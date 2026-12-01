@@ -1,0 +1,18 @@
+node_modules/
+dist/
+dev-dist/
+.turbo/
+coverage/
+*.log
+
+# Variables de entorno: solo se versionan los ejemplos
+.env
+.env.*
+!.env.example
+
+# Supabase local
+supabase/.temp/
+supabase/.branches/
+
+# Forge (local harness wiring; machine-local, do not commit)
+CLAUDE.local.md

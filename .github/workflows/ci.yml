@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Lint, formato y orden de imports, sin escribir cambios.
+      - run: pnpm check
+      - run: pnpm typecheck
+      # Incluye las pruebas de aislamiento entre negocios sobre Postgres en memoria (PGlite).
+      - run: pnpm test
+      - run: pnpm build
